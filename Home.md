@@ -21,3 +21,28 @@ Since many of the data structures need to be shared between the UNO and the MEGA
 The abstract App class had 2 concrete children which are instantiated as a result of the test.
 * **MasterApp**: runs the master application for a UNO,
 * **SlaveApp**: runs the slave for the MEGA.
+
+# How It Works
+There are 2 levels of communication to be managed in the code:
+1. UNO (Master) communicating with MEGA (Slave)
+1. MEGA (Master) communicating with some number of ADCs (Slaves)
+
+## UNO <-> MEGA comms
+### UNO to MEGA
+SPI is a subtle thing. Transfer operations are initiated by the Master. A byte is sent to the slave, and a byte is read from the Slave. However, the byte read is the response to the previous byte sent, not the current byte. This is how it works:
+1. UNO sends byte-0
+1. UNO sends byte-1 and receives reply to byte-0
+1. UNO sends byte-2 and receives reply to byte-1
+1. etc.
+
+The UNO has 3 commands, or queries that it can send to the MEGA:
+* **Initialization**: the MEGA sets initializes its data structures and replies with the value of the current time in microseconds. The UNO reads and processes it, then sends the next command.
+* **Board ID**: The MEGA replies with its board id (GUID). The UNO reads and processes it, then sends the next command.
+* **Acquire Data**: The MEGA replies with a data struct popped from its queue. The UNO reads and processes it, then sends another **Acquire Data** command, forever. It is important to realize that the UNO needs a response, so even if there is no data available, the MEGA must reply. If that happens, the MEGA will send a nullReturn which is a struct with a special id meaning it should be ignored. 
+
+However, these commands cannot be sent just at any time. At power up, the MEGA waits for an **Initialization** command. Once received, it is ready to do business and can field any command, other than another **Initialization**.
+
+
+
+
+
