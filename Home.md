@@ -44,4 +44,16 @@ However, these commands cannot be sent just at any time. At power up, the MEGA w
 
 When the UNO received data, it is processed by an indirect call to a processing function. Currently, the only processing is to `Serial.print` the data to a monitor. In the future, if the data were to be genuinely processed, only the value of the pointer needs to be changed to a function that does appropriate processing, e.g. write to disk, send over wifi, etc.
 
+### MEGA to UNO `class SlaveApp`
+The slave side of the top level comms is more complex than the master.
 
+Upon instantiation, the Slave (MEGA) sets itself up as an SPI slave on the HW SPI pins.  It then actives the SPI interrupts with the handler `SlaveApp::SPI_ISR()`  via indirection from the `app` pointer in the main file `masterAndSlave.ino`. The SlaveApp then instantiates `theTimeStamper` from the heap. This is a publicly available instance that can be used anywhere within the Slave.  Finally, the SlaveApp instantiates its `board` pointer which points to a fresh heap allocated instance of the Board Class, and obtains the boardID from the new board instance.
+
+At this point the SlaveApp is ready to enter its loop.
+
+The `loop()` has 2 states:
+* waiting to be initialized: a message is constantly sent to the Serial monitor,
+* initialized: upon init a message is displayed, then at each pass, the `board loop()` is called. The Q size is monitored at each iteration and if it is increasing a message is sent to Serial.
+
+However, since we are using SPI interrupts, the loop can be paused if a byte arrives via HW SPI. This causes the `SPI_ISR()` to be called. Here, the byte is read and evaluated.
+* if it is NOT the `nullChar`, then it is a command so the SlaveApp's member variable is updated and the appropriate outgoing data structures are filled by a call to `fillStruct()`. This may include popping an element of the Board's queue if available. Finally, the next outgoing byte is loaded into the SPDR (SPI Data Register) so the UNO can get it.
