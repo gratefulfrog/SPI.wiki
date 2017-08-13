@@ -58,9 +58,19 @@ However, since we are using SPI interrupts, the loop can be paused if a byte arr
 * if it is NOT the `nullChar`, then it is a command so the SlaveApp's member variable is updated and the appropriate outgoing data structures are filled by a call to `fillStruct()`. This may include popping an element of the Board's queue if available. 
 * Finally, the next outgoing byte is loaded into the SPDR (SPI Data Register) so the UNO can get it.
 
-## MEGA to ADCs `class Board`
+## MEGA to ADCs 
+### `class Board`
 The Board class acts as a middle man between the `SlaveApp` and the ADCs (which are managed by `ADCMgr` class instances).
 
 At instantiation, a queue is created from the heap and configuration data is used to create the board's ADC manager instances. The GUID is initialized.
 
 At each iteration of the loop, an ADC manager is polled and its `runLoop` method is called. Once all the ADC managers have been polled, the loop continues to iterate, doing nothing, up to SLAVE_LOOP_ITERATIONS times. This is to allow the UNO to collect data accumulated in the queue without enqueuing more and blowing out the queue. 
+### `class ADCMgr`
+The Board instance has an instance of `ADCMgr` for each ADC that is attached to it.  In previous experiments, this class was called `YTestApp`. It has been adapted to work in the board envt.
+
+At instantiation, the yspi is created on the appropriate USART channel from config data. An AD7698 instance is created and self tested. If any of these operations fail, a message is sent to Serial and the program goes into an infinite loop, blocking everything.
+
+When the `ADCMgr::runLoop()` is called, each channel of the adc is polled. Its value is time-stamped and pushed onto the queue. The ADC ID and Channel ID are encoded and are also included in the data structure that is enqueued. 
+
+# The End
+That's all there is to it!
