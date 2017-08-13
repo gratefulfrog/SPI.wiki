@@ -56,4 +56,5 @@ The `loop()` has 2 states:
 * initialized: upon init a message is displayed, then at each pass, the `board loop()` is called. The Q size is monitored at each iteration and if it is increasing a message is sent to Serial.
 
 However, since we are using SPI interrupts, the loop can be paused if a byte arrives via HW SPI. This causes the `SPI_ISR()` to be called. Here, the byte is read and evaluated.
-* if it is NOT the `nullChar`, then it is a command so the SlaveApp's member variable is updated and the appropriate outgoing data structures are filled by a call to `fillStruct()`. This may include popping an element of the Board's queue if available. Finally, the next outgoing byte is loaded into the SPDR (SPI Data Register) so the UNO can get it.
+* if it is NOT the `nullChar`, then it is a command so the SlaveApp's member variable is updated and the appropriate outgoing data structures are filled by a call to `fillStruct()`. This may include popping an element of the Board's queue if available. 
+* Finally, the next outgoing byte is loaded into the SPDR (SPI Data Register) so the UNO can get it.
