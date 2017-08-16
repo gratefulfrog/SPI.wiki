@@ -27,3 +27,6 @@ has size 9 on both platforms!
 
 ## Endian
 This would seem to be ok!
+
+## Jumper wire failure and Bad connections
+This is never ending...
