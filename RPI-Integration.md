@@ -16,6 +16,11 @@ The AEM Slave is unchanged, apart from the loop timing which has to be refined d
 # Issues
 We ran into some issues while trying to make an RPI master speak with a MEGA slave...
 
+## Timing
+Timing seems to be ultra critical. I've not been able to get the rpi<->mega to work without tons of errors.
+
+I'm now working on UNO<->Mega to get a working system before re-porting to rpi.
+
 ## Struct packing
 Structs may be packed differently on the 2 platforms. For example:
 
