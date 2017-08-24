@@ -32,5 +32,5 @@ For some reason this is not working like the Iteaduino mega.
 To get it to work, I set the slave to SLOW_CLOCK and the master to much slow polling, both delay between bytes and delay after full message.
 
 It seems to work with the values:
-* timeout = 1000; // us
-* loopPause = 30; // ms
+* timeout = 1500; // us
+* loopPause = 50; // ms
