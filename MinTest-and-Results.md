@@ -20,6 +20,7 @@ The master polls and receives 4 bytes. These are converted to a uint32_t and com
 # What are the key elements?
 * the master must wait after each byte sent/received to allow the slave time to get the next byte ready. This times is the timeout currently set to 100 microseconds.
 * the master must wait at each full loop, for loopPause of 1 millisecond to allow the slave time to prepare the next uint32_t.
+* when running the slave with SLOW_CLOCK, the master polling frequency and timeouts between bytes must be adjusted as well!
 
 With these considerations, we have made it work!
 
