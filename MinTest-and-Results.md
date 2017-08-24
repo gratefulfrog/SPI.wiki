@@ -25,3 +25,12 @@ The master polls and receives 4 bytes. These are converted to a uint32_t and com
 With these considerations, we have made it work!
 
 [the video](https://youtu.be/at1AEbj8SVQ) 
+
+# AEM board slave
+For some reason this is not working like the Iteaduino mega.
+
+To get it to work, I set the slave to SLOW_CLOCK and the master to much slow polling, both delay between bytes and delay after full message.
+
+It seems to work with the values:
+* timeout = 1000; // us
+* loopPause = 30; // ms
