@@ -11,7 +11,8 @@ The master will loop:
 
 And the slave will have a loop and an ISR.  With proper timing, there is no need to worry about interrupt collisions and critical sections!
 
-    volatile bool okToWork = true;  // initialized to **true** since slave needs to work before having data to send
+    volatile bool okToWork = true;  // initialized to **true** since slave needs to 
+                                    // work before having data to send
     
     SlaveLoop(){
       if(okToWork){
