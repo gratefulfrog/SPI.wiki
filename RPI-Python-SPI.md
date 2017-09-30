@@ -4,6 +4,7 @@ Today, I managed to make a Python3 master ```spi0.py```.
 It can be found at RPI/Python/SPI0:
 * spi0.py : the python master code
 * Slave2650 : the Arduino MEGA slave code 
+* video: https://youtu.be/lYt-IBde0pk
 
 It needs to run on the RPI. as
 ```
