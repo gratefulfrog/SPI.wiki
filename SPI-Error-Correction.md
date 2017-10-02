@@ -21,9 +21,9 @@ Where Type are 4 bits with leading bit 1, i.e. 2s complement negative numbers. I
 Type | Value
 ---- | -----
 A    | 1000
-B    | 1001
-C    | 1010
-D    | 1011
+B    | 0001
+C    | 0010
+D    | 0011
 
 etc.
 
@@ -37,7 +37,7 @@ Master Send | Expected response
 -----| ----
 1000 | ignored 
 0001 | first 1/2 byte of response
-0002 | second 1/3 byte of response
+0002 | second 1/2 byte of response
 
 This technique means that every message exchange begins with a lost reply. That would seem to be a small price to pay if it works!
 
