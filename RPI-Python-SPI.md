@@ -32,13 +32,14 @@ Which brings us to the question of what to do?
 ## Statistical Results
 ### AEM Results 
 * With interrupts on slave (Slave2650_b):
-    * Nb Sends  :  50 082 004  (50 million)
+    * Nb Sends  :  50 082 004 (50 million)
     * Nb Errors :  10
-    * percent   :  1.9967 e-05
+    * percent   :  1.996725210916081e-05
+
 * Without interrupts on slave, no loop delay (Slave2650_c):
-    * Nb Sends  :  5 039 102 (5 million)
-    * Nb Errors :  4
-    * percent   :  7.937922272658899e-05
+    * Nb Sends  :  50 078 939 (50 million)
+    * Nb Errors :  12
+    * percent   :  2.396216900681542e-05
 
 ### Iteaduino Results 
 * With interrupts on slave (Slave2650_b):
