@@ -64,7 +64,7 @@ while isMasterMsg(r2)  # i.e. r1 & (0b1111<<4): # something wrong
   r2 <- transfer(outVec[outIndex])
 ## here we have a good value in r2
 response <- r1<<4 | r2
- return response
+return response
 ```
 ## Slave
 The slave is always waiting for the master to start a transfer. 
@@ -77,6 +77,5 @@ The slave knows that if the content of SPDR is an outgoing message, then the Mas
 Slave loop:
   while(!SPItransferComplete)
     pass # do nothing
-  while(isSlaveMsg(SPDR))
-    pass # do nothing
-  SPDR <- response(SPDR)
+  while(!isSlaveMsg(SPDR))
+    SPDR <- response(SPDR)
