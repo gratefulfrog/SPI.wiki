@@ -32,9 +32,9 @@ Which brings us to the question of what to do?
 ## Statistical Results
 ### AEM Results 
 * With interrupts on slave (Slave2650_b):
-    * Nb Sends  :  5 037 564  (5 million)
-    * Nb Errors :  11
-    * percent   :  21.835950868316512e-05
+    * Nb Sends  :  50 082 004  (50 million)
+    * Nb Errors :  10
+    * percent   :  1.9967 e-05
 * Without interrupts on slave, no loop delay (Slave2650_c):
     * Nb Sends  :  5 039 102 (5 million)
     * Nb Errors :  4
@@ -59,8 +59,6 @@ Which brings us to the question of what to do?
         * Nb Sends  :  5 284 112
         * Nb Errors :  0
         * percent   :  0.0
-
-
 
 # SPI0b Demonstrates the AEM SPI issue
 
