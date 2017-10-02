@@ -1,4 +1,10 @@
-# Slave2650_b and Slave2650_c demonstrate that the issue is not on the AEM board per se!
+#  The issue is not on the AEM board per se, it seems!
+Slave2650_b and Slave2650_c demonstrate that errors can occur even on the Iteaduino, depending on many things. 
+
+What appears is that the slave does not detect the **SPI Transfer Complete** event. This is both in the case of interrupts and simply active waiting on ```while(!(SPSR & (1<<SPIF)));```
+
+So what could cause the non detection of the end of transfer? Is it the transition of the SS to HIGH that gets missed somehow?
+
 ## Analysis
 With some more work, I have been able to reproduce erroneous results on the Iteaduino as well.
 
