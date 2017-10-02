@@ -1,5 +1,60 @@
-# SPI0a
-This example was non-demonstrative of the SPI issue on the AEM board.
+# Slave2650_b and Slave2650_c demonstrate that the issue is not on the AEM board per se!
+## Analysis
+With some more work, I have been able to reproduce erroneous results on the Iteaduino as well.
+
+After much exploration, the state of thought today is:
+* Errors occur when the slave does not detect a SPI transfer complete event. Reasons for this may be:
+    * slave is busy doing something else and cannot detect the end of transfer
+    * either the ISR is running, so a new interrupt of the same kind is lost, 
+    * or in the case of loop polling, the poll for end of transfer returns true because it is a previous transfer that has ended, i.e. the slave loop goes faster than the master loop for querying the slave.
+    * a wiring/connector issue!
+* wire length and number of connections seem to be a factor in the errors - reducing the number of connections has considerably reduced the number of errors, but AEM is never as good as the Iteaduino, it seems. 
+* it would seem that the AEM connectors are less reliable than the Iteaduino connectors?
+
+Which brings us to the question of what to do?
+* It seems that it will be impossible to ensure perfect comms. The error is that the slave may send the same byte twice in a row and thus get screwed up if it had to send a sequence of bytes, eg. suppose it has to send 3 bytes
+    * byte 0
+    * byte 1
+    * byte 1 (again, oops)
+    * byte 2
+    * but the master will not know that byte 1 was sent twice and will see:
+    * byte 0
+    * byte 1
+    * byte 2 (a copy of byte 1)
+* the master cannot know that a byte has been sent twice, so after receiving the expected number of bytes, it must send a reset command to the slave. The response to the reset must be an ACK_RESET to know that both master and slave are in synch, again. At least that way, every struct starts out synchronized, and only some few will be erroneous...
+
+## Statistical Results
+### AEM Results 
+* With interrupts on slave (Slave2650_b):
+    * Nb Sends  :  5 037 564  (5 million)
+    * Nb Errors :  11
+    * percent   :  21.835950868316512e-05
+* Without interrupts on slave, no loop delay (Slave2650_c):
+    * Nb Sends  :  5 039 102 (5 million)
+    * Nb Errors :  4
+    * percent   :  7.937922272658899e-05
+
+### Iteaduino Results 
+* With interrupts on slave (Slave2650_b):
+    * 5V logic:
+        * Nb Sends  :  5 049 149
+        * Nb Errors :  0
+        * percent   :  0.
+    * 3.3V Logic:
+        * Nb Sends  :  5 106 485
+        * Nb Errors :  0
+        * percent   :  0.0
+* Without interrupts on slave, no loop delay (Slave2650_c):
+    * 5V logic:
+        * Nb Sends  :  5 059 091
+        * Nb Errors :  0
+        * percent   :  0.0
+    * 3.3V Logic:
+        * Nb Sends  :  5 284 112
+        * Nb Errors :  0
+        * percent   :  0.0
+
+
 
 # SPI0b Demonstrates the AEM SPI issue
 
@@ -71,3 +126,7 @@ White  : SCK      : 23              : D1
 Blue   : MISO     : 21              : D3
 Orange : MOSI     : 19              : D2
 ```
+
+# SPI0a
+This example was non-demonstrative of the SPI issue on the AEM board.
+
