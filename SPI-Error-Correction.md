@@ -45,7 +45,7 @@ This technique means that every message exchange begins with a lost reply. That 
 ## Master
 The master always initiates the transfer. 
 
-If after after a transfer, the master sees a master outgoing message in the SPDR, he knows that the slave has not seen it so he should resend!
+If after a transfer, the master sees a master outgoing message in the SPDR, he knows that the slave has not seen it so he should resend!
 
 master wants to send a byte a|b and c is just filler 0b1111:
 ```
