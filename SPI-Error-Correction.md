@@ -71,11 +71,11 @@ The slave is always waiting for the master to start a transfer.
 
 The slave can only respond to what it sees in the SPDR after an SPI transfer complete event.
 
-The slave knows that if the content of SPDR is an outgoing message, then the Master has not seen it yet
+The slave knows that if the content of SPDR is an outgoing message, then the Master has not seen it yet, so it should not be touched. Otherwise, the SPDR should be updated w.r.t. the content of SPDR.
 
 ```
 Slave loop:
   while(!SPItransferComplete)
     pass # do nothing
-  while(!isSlaveMsg(SPDR))
+  if(!isSlaveMsg(SPDR))
     SPDR <- response(SPDR)
