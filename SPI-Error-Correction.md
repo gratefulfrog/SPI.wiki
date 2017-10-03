@@ -112,8 +112,12 @@ for outByte in outVec[1:]: now we iterate ...
 return [[responseLis[i]<<4 | responseLis[i+1]] for i in range(0, len(responseLis), 2)]
 # we return the list of N bytes recovered from the slave
 
-To get a uint32_t from them, we would call (in python3)
+To get a uint32_t from them, we would call (in python3):
 int.from_bytes(byteVec,byteorder='little', signed=False)
+
+To get a float from them, we would call (in python3):
+struct.unpack('f',struct.pack('4B', *byteVec))[0]
+
 ```
 ### Slave
 The slave must respond to 4 kinds of Bytes:
