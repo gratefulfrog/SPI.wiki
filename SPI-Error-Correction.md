@@ -77,5 +77,5 @@ The slave knows that if the content of SPDR is an outgoing message, then the Mas
 Slave loop:
   while(!SPItransferComplete)
     pass # do nothing
-  if(!isSlaveMsg(SPDR))
+  if(isMasterMsg(SPDR))
     SPDR <- response(SPDR)
