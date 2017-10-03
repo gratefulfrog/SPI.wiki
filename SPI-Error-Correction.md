@@ -42,14 +42,18 @@ Master Send | Expected response
 This technique means that every message exchange begins with a lost reply. That would seem to be a small price to pay if it works!
 
 # Algorithms
-## Master
+## Payload is one byte
+### Master
 The master always initiates the transfer. 
 
 If after a transfer, the master sees a master outgoing message in the SPDR, he knows that the slave has not seen it so he should resend!
 
-master wants to send a byte a|b and c is just filler 0b1111:
+master wants to recover a single byte, he must send a, b and c is just filler 0b0011:
 ```
-Send(a|b):
+a : type byte, is negative, i.e. 0b 1000 0000, this calls for 1st half of the byte
+b : is call for 2nd 1/2     i.e. 0b 0001 0000  this calls for 2nd half of the byte
+c : is filler               i.e. 0b 0011 0000  this allows the collection of the 2nd half of the byte
+Send(a,b,c):
 outVec = a,b,c
 outIndex = 0
 r0 <- transfer(outVec[outIndex++])
@@ -66,7 +70,7 @@ while isMasterMsg(r2)  # i.e. r1 & (0b1111<<4): # something wrong
 response <- r1<<4 | r2
 return response
 ```
-## Slave
+### Slave
 The slave is always waiting for the master to start a transfer. 
 
 The slave can only respond to what it sees in the SPDR after an SPI transfer complete event.
@@ -79,3 +83,41 @@ Slave loop:
     pass # do nothing
   if(isMasterMsg(SPDR))
     SPDR <- response(SPDR)
+```
+## Payload is N Bytes:
+### Master 
+master wants to recover N bytes, he must send (a, b), (b c) x N-1 and d is just filler 0b0011 0000:
+
+```
+a : type byte, is negative, i.e. 0b 1000 0000, this calls for 1st half of the 1st byte
+b : is call for 2nd 1/2     i.e. 0b 0001 0000  this calls for 2nd half of the 1st byte
+c : is call for 1st 1/2     i.e. 0b 0010 0000  this calls for 1st half of the 2nd byte 
+b : is call for 2nd 1/2     i.e. 0b 0001 0000  this calls for 2nd half of the 2nd byte
+...
+c : is call for 1st 1/2     i.e. 0b 0010 0000  this calls for 1st half of the Nth byte 
+b : is call for 2nd 1/2     i.e. 0b 0001 0000  this calls for 2nd half of the Nth byte
+
+d  : is filler              i.e. 0b 0011 0000  this allows the collection of the 2nd half of the Nth byte
+
+Send(outVec = a,b,c,b,c,...d):
+responseLis = []
+r0 <- transfer(outVec[0])  # ignore response, but call for 1st 1/2 byte
+for outByte in outVec[1:]: now we iterate ...
+  responseLis += transfer(outByte)
+  while(isMasterMsg(responseLis[-1]): 
+    # we got bad data...
+    responseLis = responseLis[:-1]
+    responseLis += transfer(outByte) 
+# at this point the response list contains 1/2 bytes ready for re-assembly
+return [[responseLis[i]<<4 | responseLis[i+1]] for i in range(0, len(responseLis), 2)]
+# we return the list of N bytes recovered from the slave
+
+To get a uint32_t from them, we would call (in python3)
+int.from_bytes(byteVec,byteorder='little', signed=False)
+```
+### Slave
+The slave must respond to 4 kinds of Bytes:
+* Type                        : is a byte of the form 0b1xxx 0000
+* call 2nd 1/2 byte           : is a byte of the form 0b0001 0000
+* call 1st 1/2 byte           : is a byte of the form 0b0010 0000
+* filler to get last 1/2 byte : is a byte of the form 0b0011 0000
