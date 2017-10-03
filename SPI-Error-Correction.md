@@ -21,23 +21,23 @@ Where Type are 4 bits with leading bit 1, i.e. 2s complement negative numbers. I
 Type | Value
 ---- | -----
 A    | 1000
-B    | 0001
-C    | 0010
-D    | 0011
+B    | 1001
+C    | 1010
+D    | 1011
 
 etc.
 
 Suppose that type A had a response that was 1 byte long. This would make the outgoing messages:
 * 1000  : the type
 * 0001  : sequence 1 calling for first 1/2 byte
-* 0010  : sequence 2 calling for second 1/2 byte
+* 0011  : sequence 3 calling for second 1/2 byte
 And the normal SPI messaging would be:
 
 Master Send | Expected response
 -----| ----
 1000 | ignored 
 0001 | first 1/2 byte of response
-0002 | second 1/2 byte of response
+0003 | second 1/2 byte of response
 
 This technique means that every message exchange begins with a lost reply. That would seem to be a small price to pay if it works!
 
