@@ -121,3 +121,34 @@ The slave must respond to 4 kinds of Bytes:
 * call 2nd 1/2 byte           : is a byte of the form 0b0001 0000
 * call 1st 1/2 byte           : is a byte of the form 0b0010 0000
 * filler to get last 1/2 byte : is a byte of the form 0b0011 0000
+
+Suppose Slave has a multi-byte value in outgoing that needs to be sent:
+```
+Slave loop:
+  while(!SPItransferComplete)
+    pass # do nothing
+  if(isMasterMsg(SPDR))
+    SPDR <- response(SPDR)
+
+byte response(byte incoming){
+  byte res = 0;
+  static int i =0;  // note that this is a static and remembered between calls!
+ 
+  // if we get a new Type, i.e. 1000 0000, then we start a new send of outgoing
+  if (incoming & 0b10000000){
+    bytePtr = (uint8_t*) & outgoing;
+    res = (*(bytePtr+i))>>4 & 0b1111; // send 1st 1/2 byte of outgoing
+  }
+  else if (incoming == 0b10000){ // send second 1/2 byte of outgoing
+    res = (*(bytePtr+i++) & 0b1111);
+  }
+  else if (incoming == 0b100000){ // send 1st 1/2 byte of outgoing
+    res = (*(bytePtr+i))>>4 & 0b1111; // send 1st 1/2 byte of outgoing
+  }
+  else { // we got filler 
+    incOutgoing();  // this is general call to set outgoing to next outgoing value
+    i=0;
+  }
+  return res;
+}
+```
