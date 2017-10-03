@@ -7,6 +7,8 @@ There is no way to improve the physical connectors of the AEM board.
 
 So we have implemented [error correction in SPI comms.](https://github.com/gratefulfrog/SPI/wiki/SPI-Error-Correction)
 
+Here's a [video](https://youtu.be/9aOa0n2DyDQ) of it working, transfering floats!
+
 The implementation works in both the [interrupt](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/SPI1/Slave2650_b1) and [polling](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/SPI1/Slave2650_c1) strategies with a [Python master.](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/SPI1/spi1a.py)
 # AEM Results 
 With interrupts on slave (Slave2650_b1):
