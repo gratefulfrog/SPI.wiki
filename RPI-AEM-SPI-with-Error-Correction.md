@@ -9,14 +9,21 @@ So we have implemented [error correction in SPI comms.](https://github.com/grate
 
 Here's a [video](https://youtu.be/9aOa0n2DyDQ) of it working, transfering floats!
 
-The implementation works in both the [interrupt](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/SPI1/Slave2650_b1) and [polling](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/SPI1/Slave2650_c1) strategies with a [Python master.](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/SPI1/spi1a.py)
+The implementation works in both the [interrupt and polling](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/TestPacking/Slave2650_sendStruct) strategies with a [Python master.](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/TestPacking/spi1Struct.py)
 # AEM Results 
-With interrupts on slave (Slave2650_b1):
-* Nb Sends  :  5 097 860
-* Nb Errors :  0
-* percent   :  0.0
+```
+with interrupts on slave (Slave2650_sendStruct):
+Type of Transfers : 11
+Nb Transfers      : 4 346 249
+Nb Errors         : 0
+percent           : 0.0
+Corrected         : 0
 
-Without interrupts on slave, no loop delay (Slave2650_c1):
-* Nb Sends  :  5 036 291
-* Nb Errors :  0
-* percent   :  0.0
+
+Without interrupts on slave, no loop delay (Slave2650_sendStruct):
+Type of Transfers : 11
+Nb Transfers      :  2 479 766
+Nb Errors         :  0
+percent           :  0.0
+Corrected         :  0
+```
