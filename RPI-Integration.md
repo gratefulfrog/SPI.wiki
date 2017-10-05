@@ -46,7 +46,7 @@ This is fixed by the  `__attribute__((__packed__))`
 has size 9 on both platforms!
 
 ## Endian
-This would seem to be ok!
+This would seem to be ok! It is **little** endian.
 
 ## Jumper wire failure and Bad connections
 This is never ending...
