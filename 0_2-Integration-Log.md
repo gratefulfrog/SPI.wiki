@@ -3,5 +3,5 @@ This is done and checked on [2017 10 08](https://github.com/gratefulfrog/SPI/tre
 
 # Board
 ## GUID
-This is done and check on [2017 10 08](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/Integration_1_FullStack_timestamper)
+This is done using a simulated guid value, not accessing the real chip,  and checked on [2017 10 08](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/Integration_1_FullStack_timestamper)
 
