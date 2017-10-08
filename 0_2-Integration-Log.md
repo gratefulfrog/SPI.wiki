@@ -1,3 +1,6 @@
+# Source 
+I've been using [AEM/masterAndSlave/](https://github.com/gratefulfrog/SPI/tree/master/AEM/masterAndSlave) directory as the source from which to import the old slave files.
+
 # TimeStamper
 This is done and checked on [2017 10 08](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/Integration_1_FullStack_timestamper)
 
