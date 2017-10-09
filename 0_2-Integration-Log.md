@@ -3,7 +3,7 @@
 1. start a serial montior
 1. cd to the directory SPI/RPI/Python/Integration_full
 1. ```$ mdkir DATA```
-1. execute  ```$ ./main.py s_init_t s-payload_t```
+1. execute  ```$ ./main.py s_init_t s_payload_t```
 1. look at the file ```DATA`/data.csv``
 
 To restart, be sure to reset the AEM board, FIRST!!
