@@ -9,7 +9,7 @@ This comprises
     * displaying heartbeat messages to the terminal
     * exiting cleanly on ctrl-C
     * a bash script wrapping the python code call allowing for SS channel selection at run-time
-* AEM C++ code that implements the Save Functionality:
+* AEM C++ code that implements the Slave Functionality:
     * managing all data acquisition from the board's ADCs,
     * managing SPI communications with the Master
     * displaying information and heartbeat messages to the Serial Monitor
