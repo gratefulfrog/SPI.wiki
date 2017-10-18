@@ -1,4 +1,4 @@
-# Release 10.1 has arrived!
+# Release 10.x.y has arrived!
 At last we have come to a **Fully Functional Release** !
 
 This comprises
