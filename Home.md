@@ -26,4 +26,4 @@ This comprises
     * ```./run.bsh 1```   channel 1 is used
     * ```./run.bsh 0 1``` channel 0 and channel 1 are both used, i.e. two AEM boards are connected!
 1. The DATA directory will be created if not already present, and data files will be written. CSV data files are named with embedded board GUID, ADC_ID, Channel_ID, and start_time (for sync purposes).
-1. Stop data acquisition by typing ctrl-C and waiting (up to 1 minute) for all the threads to exit. There should be a clean exit.
+1. Stop data acquisition by typing ctrl-C and waiting (may take 5 minutes or longer!) for all the threads to exit. There should be a clean exit.
