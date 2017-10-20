@@ -7,6 +7,7 @@ This comprises
     * creating and managing data file writing threads
     * managing SPI communication with the Slave AEM board(s)
     * displaying heartbeat messages to the terminal
+    * monitoring queue size and pausing to allow writer threads time to clear it
     * exiting cleanly on ctrl-C
     * a bash script wrapping the python code call allowing for SS channel selection at run-time
 * AEM C++ code that implements the Slave Functionality:
