@@ -14,7 +14,10 @@ This comprises
     * managing all data acquisition from the board's ADCs,
     * managing SPI communications with the Master
     * displaying information and heartbeat messages to the Serial Monitor
-    * flashing heartbeat on the 2 AEM board LEDs
+    * flashing heartbeat on the 2 AEM board LEDs as per currentState: 
+        * Working     : LED1 
+        * ReadyToSend : LED2 
+        * Sending     : LED1 and LED2
 
 # Operation
 1. Connect the AEM board(s) to the RPI using the AEM aggregator. **Note which SPI channel or channels are used!**
