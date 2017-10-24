@@ -32,8 +32,26 @@ The Slave processing subsequent to reception of the _SPI Transfer Complete Inter
 * During the execution of the _SPI Transfer Complete Interrupt_ ISR (Interrupt Service Routine), i.e. the function that is called in response to the interrupt being fired, any new _SPI Transfer Complete Interrupt_ will be missed. This is because when an interrupt is fired, a flag is set and when the ISR exits, the flag is unset. Since there is only one flag, once it is set, any more setting of it will have no effect. However, any other interrupts which arrive will set their proper flags so they will be processed, i.e. their ISR will be called, once the _SPI Transfer Complete Interrupt_ ISR exits. 
 * The Slave cannot know when the Master will begin pulsing the CLK to perform the next transfer. This means that the amount of time that the Slave requires to process the incoming byte and load the response into the SPDR must be deterministic and less than the time that the Master allows for the Slave processing. **This is absolutely critical.**
 
+There are basically two strategies for handling the  _SPI Transfer Complete Interrupt_. 
+* The _SPI Transfer Complete Interrupt_ ISR simply sets a volatile flag and the Slave sees that flag in the its main loop, then reads the content of the SPDR and loads the response byte back into the SPDR,
+* The _SPI Transfer Complete Interrupt_ ISR fully processes the content of the SPDR and loads the response back into the SPDR.
+
+#### The ISR simply sets a flag
+Although at first look this may seem like the way to go. It has a hugely penalizing downside. This is because of the way the ISR is processed. In the absence of interrupts, the Slave simply executes, step by step, the function calls in its main loop. To be able to process a flag set in an interrupt, somewhere in the loop there must be a sequence like this:
+```python
+if flag:
+  do_flag_stuff()
+  unset_flag()
+else:
+  do_normal_stuff()
+```
+The potential problem is that the interrupt can fire at any time and it may happen that it fires just an instant after the evaluation of the `if flag:`. In that case, the ISR will set the flag and return. The main loop will continue and fully execute all the work in `do_normal_stuff()`. The time it takes to execute that work is generally non-deterministic. But, we know from above that the processing of an incoming byte must be performed in a deterministic amount of time because the response to the current incoming SPI byte must be loaded into the SPDR before the Master begins to pulse the CLK! 
+
+That is the reason why this strategy will lead to erroneous communication. For example, suppose that the Slave has not had time to load the SPDR with its response when CLK pulsing commences. In that case, the SPDR will still contain the incoming byte, i.e. the byte that the Master just sent, and this byte will be transferred back to the Master. The Master will then receive the same byte it sent, but will assume that it was the Slave's response! The Master would think that the Slave missed the  _SPI Transfer Complete Interrupt_ !
 
 
+### Error Detection and Byte Encoding
+An astute reader may think that good coding could allow the Master to realize that 
 
 
 
