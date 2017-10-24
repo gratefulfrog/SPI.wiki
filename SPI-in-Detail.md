@@ -5,7 +5,7 @@ This sequence diagram shows what happens when the Master queries the Slave for a
 
 ## From the Master's point of view
 1. The Master sets the SS line LOW so that the Slave will begin listening for clock pulses,
-1. The Master gives the Slave some time to react to the SS LOW, in the meanwhile. During this time, The Master loads the outgoing query byte into the SPDR (SPI Data Register),
+1. The Master gives the Slave some time to react to the SS LOW, in the meanwhile. During this time, the Master loads the outgoing 'Query Byte' into the SPDR (SPI Data Register),
 1. The Master pulses the CLK line 8 times. This exchanges 8 bits of data,
 1. After the pulsing, the Master SPDR contains the content of the Slave SPDR prior to pulsing, Since this was the 1st transaction, the Slave could not respond with anything meaningful. The Master simply ignores the value that is now in the SPDR,
 1. The Master allows a certain amount of time to pass. **This time must be long enough** to allow the Slave to prepare the response byte and load it into the Slave SPDR. **It is critical that the Slave has enough time to load the Slave SPDR,**
