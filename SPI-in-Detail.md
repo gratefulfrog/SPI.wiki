@@ -49,29 +49,22 @@ The potential problem is that the interrupt can fire at any time and it may happ
 
 That is the reason why this strategy will lead to erroneous communication. For example, suppose that the Slave has not had time to load the SPDR with its response when CLK pulsing commences. In that case, the SPDR will still contain the incoming byte, i.e. the byte that the Master just sent, and this byte will be transferred back to the Master. The Master will then receive the same byte it sent, but will assume that it was the Slave's response! In the event that the Master could interpret the byte it received, the Master would think that the Slave missed the  _SPI Transfer Complete Interrupt_. However, in general the Master cannot interpret a data byte sent by the Slave and would simply assume that the byte was valid data and process it accordingly! This would certainly lead to errors! (Note: encoding of the bytes exchanged would potentially allow the Master to realize that the response was invalid and act accordingly. This encoding is [discussed below.](#error-detection-and-byte-encoding))
 
-qsdf
-qsdf
-qsd
-fqs
-df
+#### The ISR Fully Processes the Incoming Byte
+After the previous discussion, we can see how important it is to control the amount of time the Slave spends to load the SPDR with the response to the incoming byte. By choosing to fully perform this within the ISR we can render deterministic the processing time with relative ease. This is generally speaking the only way to handle the _SPI Transfer Complete Interrupt_ and avoid communication error.
 
-qsdf
+The subtlety with this type of processing comes from interaction between the main loop and the ISR. Indeed, the data to be communicated will have been generated in the main loop. Thus, the ISR and main loop must coordinate to know which data to send and to avoid incoherencies, i.e. the main loop is in the processing of updating data when the ISR fires and sends the data to the Master.
 
-qsd
+One way of dealing with this complexity is by running a 'finite state machine' in the main loop and checking the state in the ISR to know what response to send. Let's look at an example:
 
-sqdf
+If the main loop is in the state 'not ready to send data', then the ISR could send a byte (or several bytes) which means, 'Slave has no data'.  
 
-qsdf
-
-qs
-
-sfdf
-
-sdf
-
-sf
-
-f
+When the main loop has finished producing data, it would set its state to 'data ready for communication' and stop producing new data. The ISR would then be able to send all the data to the Master with no risk of incoherency. When there is no more data to send, the ISR can set a flag to tell the main loop that it can move to its next state. In the main loop we would see code such as
+```python
+if flag:
+  state = next_state(state)
+  unset_flag()
+```
+Use of the flag in this way will only work if the  _SPI Transfer Complete Interrupt_ cannot fire a second time between the moment when the `if flag:` is evaluated as `true` and the `unset_flag()` is called. That is the reason why the Master must allow the Slave sufficient time between pulsing of the CLK. Again, we see that the amount of time is easily made to be deterministic because of the small amount of code executed between the evaluation of the `if flag:` and the `unset_flag()` is called.
 
 ### Error Detection and Byte Encoding
 An astute reader may think that good coding could allow the Master to realize that 
