@@ -49,6 +49,29 @@ The potential problem is that the interrupt can fire at any time and it may happ
 
 That is the reason why this strategy will lead to erroneous communication. For example, suppose that the Slave has not had time to load the SPDR with its response when CLK pulsing commences. In that case, the SPDR will still contain the incoming byte, i.e. the byte that the Master just sent, and this byte will be transferred back to the Master. The Master will then receive the same byte it sent, but will assume that it was the Slave's response! In the event that the Master could interpret the byte it received, the Master would think that the Slave missed the  _SPI Transfer Complete Interrupt_. However, in general the Master cannot interpret a data byte sent by the Slave and would simply assume that the byte was valid data and process it accordingly! This would certainly lead to errors! (Note: encoding of the bytes exchanged would potentially allow the Master to realize that the response was invalid and act accordingly. This encoding is [discussed below.](#error-detection-and-eyte-encoding))
 
+qsdf
+qsdf
+qsd
+fqs
+df
+
+qsdf
+
+qsd
+
+sqdf
+
+qsdf
+
+qs
+
+sfdf
+
+sdf
+
+sf
+
+f
 
 ### Error Detection and Byte Encoding
 An astute reader may think that good coding could allow the Master to realize that 
