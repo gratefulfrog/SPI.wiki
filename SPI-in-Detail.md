@@ -1,5 +1,5 @@
 # Single Byte Query/Response
-This sequence diagram shows what happens when the Master queries the Slave for a singly byte response.
+This sequence diagram shows what happens when the Master queries the Slave for a singly byte response.  For a view of a more complex, mutli-byte exchange see [this page](SPI Multi-Byte Exchange).
 
 ![SPI Query Response 1 Byte](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/App/Dox/UML/SPI_Query_Response_1_Byte.svg)
 
