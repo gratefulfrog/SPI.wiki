@@ -15,7 +15,19 @@ This sequence diagram shows what happens when the Master queries the Slave for a
 1. The Master allows a certain amount of time to pass so that the Slave can finish any processing. _Note: this is not really necessary at the end of the transfer sequence._
 1. the Master sets SS HIGH to tell the Slave to stop listening for CLK pulses.
 
+## From the Master's point of view
+1. The Slave sees the SS line go LOW and begins listening for clock pulses. _Note: The Slave does not know what to expect so cannot set the SPDR to anything meaningful._
+1. The Slave counts 8 pulses of the CLK. This exchanges 8 bits of data.
+1. After the pulsing, the Slave SPDR contains the content of the Master SPDR prior to pulsing.
+1. After the SPDR has been fully updated, the Slave _"SPI Transaction Complete Interrupt"_ is fired. This tells the Slave that the incoming byte is ready for processing.
+1. The Slave takes a certain amount of time to process the incoming byte. **This time must not be too long** because the Master will soon be pulsing the CLK and the response byte must be ready and loaded into the Slave SPDR before the pulsing begins. **It is critical that the Slave loads the SPDR before the pulsing begins** (see [section below](###Slave-SPI-Transfer-Complete-Interrupt-Processing-Strategies))
+1. The Master pulses the CLK 8 times.
+1. At this point, the Master SPDR contains the Slave's response to the query byte previous transferred
+ and can do something with it,
+1. The Master allows a certain amount of time to pass so that the Slave can finish any processing. _Note: this is not really necessary at the end of the transfer sequence._
+1. the Master sets SS HIGH to tell the Slave to stop listening for CLK pulses.
 
+### Slave SPI Transfer Complete Interrupt Processing Strategies
 
 ![SPI Query Response 3 Bytes](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/App/Dox/UML/SPI_Query_Response_3_Bytes.svg)
 
