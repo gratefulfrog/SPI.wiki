@@ -77,7 +77,7 @@ Master coding:
 Slave coding:
 0bQRSTUVWX -> 0b0000QRST 0b0000UVWX
 ```
-This almost works, except for the value `b0000000` since that could be valid as coming from both Master and Slave. To prevent this we add the condition that any byte from the Master must contain at least one bit set to `1`. Now, we can use the following simple code to check if a byte is from the Master:
+This almost works, except for the value `0b0000000` since that could be valid as coming from both Master and Slave. To prevent this we add the condition that any byte from the Master must contain at least one bit set to `1`. Now, we can use the following simple code to check if a byte is from the Master:
 ```python
 def isMAsterByte(b):
   return (b & 0b11110000)
