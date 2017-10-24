@@ -28,11 +28,21 @@ In this example, the Master sends a 'Master Query Byte' which calls for 3 bytes 
 ## From the Slave's point of view
 1. The Slave sees the SS line go LOW and begins listening for clock pulses. _Note: The Slave does not know what to expect so cannot set the SPDR to anything meaningful._
 1. The Slave counts 8 pulses of the CLK. This exchanges 8 bits of data.
-1. After the pulsing, the Slave SPDR contains the content of the Master SPDR prior to pulsing. In this example, the Slave SPDR now contains a Query byte from the Master which will need to be processed.
+1. After the pulsing, the Slave SPDR contains the content of the Master SPDR prior to pulsing. In this example, the Slave SPDR now contains the 'Master Query Byte' from the Master which calls for a 3 byte response.
 1. After the SPDR has been fully updated, the Slave _"SPI Transaction Complete Interrupt"_ is fired. This tells the Slave that the incoming byte is ready for processing.
-1. The Slave takes a certain amount of time to process the incoming byte. **This time must not be too long** because the Master will soon be pulsing the CLK and the response byte must be ready and loaded into the Slave SPDR before the pulsing begins. **It is critical that the Slave loads the SPDR before the pulsing begins** (see [section below](#slave-spi-transfer-complete-interrupt-processing-strategies))
+1. The Slave takes a certain amount of time to process the incoming byte. **This time must not be too long** because the Master will soon be pulsing the CLK and the response byte must be ready and loaded into the Slave SPDR before the pulsing begins. **It is critical that the Slave loads the SPDR before the pulsing begins** 
 1. The Slave loads the response byte into the SPDR.
 1. The Slave counts 8 pulses of the CLK. This exchanges 8 bits of data.
-1. After the pulsing, the Slave SPDR contains a byte that can be ignored since _the transaction is known to concern only a single byte,_
-1. After the SPDR has been fully updated, the Slave _"SPI Transaction Complete Interrupt"_ is fired. This tells the Slave that the incoming byte is ready for processing. In the case of our single byte transaction, the Slave is now free to do something else.
+1. After the pulsing, the Slave SPDR contains 'Master Call Byte 1'.
+1. After the SPDR has been fully updated, the Slave _"SPI Transaction Complete Interrupt"_ is fired. This tells the Slave that the incoming byte is ready for processing.
+1. The Slave takes a certain amount of time to process the incoming 'Call Byte 1'.
+1. The Slave loads the 'Response Byte 1' into the SPDR.
+1. The Slave counts 8 pulses of the CLK. This exchanges 8 bits of data.
+1. After the pulsing, the Slave SPDR contains 'Master Call Byte 2'.
+1. After the SPDR has been fully updated, the Slave _"SPI Transaction Complete Interrupt"_ is fired. This tells the Slave that the incoming byte is ready for processing.
+1. The Slave takes a certain amount of time to process the incoming 'Call Byte 2'.
+1. The Slave loads the 'Response Byte 2' into the SPDR.
+1. The Slave counts 8 pulses of the CLK. This exchanges 8 bits of data.
+1. After the pulsing, the Slave SPDR contains 'Master Cancel Byte'.
+1. After the SPDR has been fully updated, the Slave _"SPI Transaction Complete Interrupt"_ is fired. This tells the Slave that the incoming byte is ready for processing.
 1. The Slave sees the SS line go HIGH and stops listening for CLK pulses.
