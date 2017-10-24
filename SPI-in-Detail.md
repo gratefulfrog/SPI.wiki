@@ -52,7 +52,7 @@ That is the reason why this strategy will lead to erroneous communication. For e
 #### The ISR Fully Processes the Incoming Byte
 After the previous discussion, we can see how important it is to control the amount of time the Slave spends to load the SPDR with the response to the incoming byte. By choosing to fully perform this within the ISR we can render deterministic the processing time with relative ease. Generally speaking, this is the only way to handle the _SPI Transfer Complete Interrupt_ and avoid communication error.
 
-The subtlety with this type of processing comes from interaction between the main loop and the ISR. Indeed, the data to be communicated will have been generated in the main loop. Thus, the ISR and main loop must coordinate to know which data to send and to avoid incoherencies, i.e. the main loop is in the processing of updating data when the ISR fires and sends the data to the Master.
+The subtlety with this type of processing comes from interaction between the main loop and the ISR. Indeed, the data to be communicated will have been generated in the main loop. Thus, the ISR and main loop must coordinate to know which data to send and to avoid incoherencies, i.e. the main loop is in the process of updating data when the ISR fires and sends the _partially updated data_ to the Master.
 
 One way of dealing with this complexity is by running a 'finite state machine' in the main loop and checking the state in the ISR to know what response to send. Let's look at an example:
 
@@ -64,9 +64,24 @@ if flag:
   state = next_state(state)
   unset_flag()
 ```
-Use of the flag in this way will only work if the  _SPI Transfer Complete Interrupt_ cannot fire a second time between the moment when the `if flag:` is evaluated as `true` and the `unset_flag()` is called. That is the reason why the Master must allow the Slave sufficient time between pulsing of the CLK. Again, we see that the amount of time is easily made to be deterministic because of the small amount of code executed between the evaluation of the `if flag:` and the `unset_flag()` is called.
+Use of the flag in this way will only work if the  _SPI Transfer Complete Interrupt_ cannot fire a second time between the moment when the `if flag:` is evaluated as `true` and the `unset_flag()` is called. That is the reason why the Master must allow the Slave sufficient time between pulsing of the CLK. Again, we see that the amount of time is easily made to be deterministic because of the small amount of code executed between the evaluation of the `if flag:` and the exectuion of `unset_flag()`.
 
 ### Error Detection and Byte Encoding
+We have seen the criticality of timing when developing a Master/Slave query response system. During development, it is useful to know if the Slave has had enough time to process the incoming byte and load the SPDR with the appropriate response. In the case where the response could be any byte at all, there would be no way for the Master to check the validity of the value it read in the SPDR after pulsing the CLK.
+
+One way of dealing with this is to encode all bytes exchanged. The requirements of this code are that the Master can be sure that the byte read in the SPDR was effectively written by the SLAVE. A simple encoding strategy would be:
+* take the 4 high order bytes and 4 low order bytes and encode them onto two distinct bytes such that:
+```
+Master coding:
+bABDEFGH -> bABDC0000 bEFGH000
+Slave coding:
+bQRSTUVWX -> b0000QRST b0000UVWX
+```
+This almost works, except for the value `b0000000` since that could be valid as coming from both Master and Slave. To prevent this we add the condition that any byte from the Master must contain at least one bit set to `1`.
+
+This coding will work, but of course reduces the throughput of our communications by a factor of 2.
+
+ 
 An astute reader may think that good coding could allow the Master to realize that 
 
 
