@@ -1,5 +1,5 @@
 # Single Byte Query/Response
-This sequence diagram shows what happens when the Master queries the Slave for a singly byte response.  For a view of a more complex, mutli-byte exchange see [this page](SPI Multi-Byte Exchange).
+This sequence diagram shows what happens when the Master queries the Slave for a singly byte response.  For a view of a more complex, mutli-byte exchange see [this page](https://github.com/gratefulfrog/SPI/wiki/SPI-Multi-Byte-Exchange).
 
 ![SPI Query Response 1 Byte](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/App/Dox/UML/SPI_Query_Response_1_Byte.svg)
 
@@ -85,9 +85,3 @@ def isMAsterByte(b):
 This encoding will work, but of course reduces the throughput of our communications by a factor of 2. 
 
 This is the encoding we have used in our Master/Slave code.
-
-
-![SPI Query Response 3 Bytes](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/App/Dox/UML/SPI_Query_Response_3_Bytes.svg)
-
-
-Some more text at the end?
