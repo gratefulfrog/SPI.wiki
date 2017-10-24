@@ -73,17 +73,18 @@ One way of dealing with this is to encode all bytes exchanged. The requirements 
 * take the 4 high order bytes and 4 low order bytes and encode them onto two distinct bytes such that:
 ```
 Master coding:
-bABDEFGH -> bABDC0000 bEFGH000
+0bABDEFGH -> 0bABDC0000 0bEFGH000
 Slave coding:
-bQRSTUVWX -> b0000QRST b0000UVWX
+0bQRSTUVWX -> 0b0000QRST 0b0000UVWX
 ```
-This almost works, except for the value `b0000000` since that could be valid as coming from both Master and Slave. To prevent this we add the condition that any byte from the Master must contain at least one bit set to `1`.
+This almost works, except for the value `b0000000` since that could be valid as coming from both Master and Slave. To prevent this we add the condition that any byte from the Master must contain at least one bit set to `1`. Now, we can use the following simple code to check if a byte is from the Master:
+```python
+def isMAsterByte(b):
+  return (b & 0b11110000)
+```
+This encoding will work, but of course reduces the throughput of our communications by a factor of 2. 
 
-This coding will work, but of course reduces the throughput of our communications by a factor of 2.
-
- 
-An astute reader may think that good coding could allow the Master to realize that 
-
+This is the encoding we have used in our Master/Slave code.
 
 
 ![SPI Query Response 3 Bytes](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/App/Dox/UML/SPI_Query_Response_3_Bytes.svg)
