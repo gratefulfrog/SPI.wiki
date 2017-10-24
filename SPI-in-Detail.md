@@ -28,7 +28,14 @@ This sequence diagram shows what happens when the Master queries the Slave for a
 1. The Slave sees the SS line go HIGH and stops listening for CLK pulses.
 
 ### Slave SPI Transfer Complete Interrupt Processing Strategies
-Some text to be written here....
+The Slave processing subsequent to reception of the _SPI Transfer Complete Interrupt_ is quite subtle. There are several reasons for this:
+* During the execution of the _SPI Transfer Complete Interrupt_ ISR (Interrupt Service Routine), i.e. the function that is called in response to the interrupt being fired, any new _SPI Transfer Complete Interrupt_ will be missed. This is because when an interrupt is fired, a flag is set and when the ISR exits, the flag is unset. Since there is only one flag, once it is set, any more setting of it will have no effect. However, any other interrupts which arrive will set their proper flags so they will be processed, i.e. their ISR will be called, once the _SPI Transfer Complete Interrupt_ ISR exits. 
+* The Slave cannot know when the Master will begin pulsing the CLK to perform the next transfer. This means that the amount of time that the Slave requires to process the incoming byte and load the response into the SPDR must be deterministic and less than the time that the Master allows for the Slave processing. **This is absolutely critical.**
+
+
+
+
+
 
 ![SPI Query Response 3 Bytes](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/App/Dox/UML/SPI_Query_Response_3_Bytes.svg)
 
