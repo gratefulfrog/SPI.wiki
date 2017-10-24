@@ -64,7 +64,7 @@ if flag:
   state = next_state(state)
   unset_flag()
 ```
-Use of the flag in this way will only work if the  _SPI Transfer Complete Interrupt_ cannot fire a second time between the moment when the `if flag:` is evaluated as `true` and the `unset_flag()` is called. That is the reason why the Master must allow the Slave sufficient time between pulsing of the CLK. Again, we see that the amount of time is easily made to be deterministic because of the small amount of code executed between the evaluation of the `if flag:` and the exectuion of `unset_flag()`.
+Use of the flag in this way will only work if the  _SPI Transfer Complete Interrupt_ cannot fire a second time between the moment when the `if flag:` is evaluated as `true` and the `unset_flag()` is called. That is the reason why the Master must allow the Slave sufficient time between sequences of CLK pulsings. Again, we see that the amount of time spent by the Slave to process the flag is easily made to be deterministic because of the small amount of code executed between the evaluation of the `if flag:` and the execution of `unset_flag()`.
 
 ### Error Detection and Byte Encoding
 We have seen the criticality of timing when developing a Master/Slave query response system. During development, it is useful to know if the Slave has had enough time to process the incoming byte and load the SPDR with the appropriate response. In the case where the response could be any byte at all, there would be no way for the Master to check the validity of the value it read in the SPDR after pulsing the CLK.
