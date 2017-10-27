@@ -1,0 +1,31 @@
+# Another Day, Another Way
+
+After realizing that we had USB serial connection available as an alternative to SPI, I imagined an experimental architecture that would allow for some tests.
+
+The idea is that there is no longer a Master polling for data and Slave responding, but the 'Slave' simply sends a constant stream of data to the 'Master'. I use the same terms because we are familiar with them.
+
+# Config
+The Serial port is configured at 2M Baud. Faster speeds are off spec so they were not experimented.
+
+
+# C++ Slave 
+The slave [MsgMgr class](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/Old/OSC_SLIP_TESTS/Arduino_OscSlip_00/MsgMgr.h) provides a ```send(u8u32f_struct *t)``` method which encapsulates the conversion of the struct into an OSC message and transmission via SLIP-serial.
+
+A very simple hand-shake is used to get the Slave to start when the Master is ready.
+
+A 2 milli-second delay between sends is needed to allow the Master to keep up.  
+
+That's all there is on the Slave side.
+
+## Python3 Master
+Here I was exploring unknown ground.
+First, the following modules had to be installed with ```pip```:
+* sudo python3 -m pip install pyserial_asyncio
+* sudo python3 -m pip install python-osc
+
+Then, brute force and massive ignorance were used to produce some working code in [asyncosc.py](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/Old/OSC_SLIP_TESTS/PythonSlip/asyncosc.py) that was good enough for benchmarking.
+
+# Results
+Running the Slave on the Iteaduino Mega and the Master on either the PC or the RPI data transmission time was 4.1 milli-seconds/struct.
+
+The current SPI implementation produces 1.9 milli-seconds/struct (that number needs to be validated).
