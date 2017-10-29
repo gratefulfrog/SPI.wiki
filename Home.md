@@ -1,4 +1,9 @@
-# Release 10.x.y has arrived!
+# Release 11.x.y serial and spi
+Release 11.x offers both serial and spi comms between Master and Slave.  
+
+Release 10.x features are all maintained.
+
+# Release 10.x.y 
 At last we have come to a **Fully Functional Release** !
 
 This comprises
