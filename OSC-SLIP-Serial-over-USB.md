@@ -13,7 +13,7 @@ The slave [MsgMgr class](https://github.com/gratefulfrog/SPI/blob/master/RPI/Pyt
 
 A very simple hand-shake is used to get the Slave to start when the Master is ready.
 
-A 2 milli-second delay between sends is needed to allow the Master to keep up.  
+A delay between sends is needed to allow the Master to keep up. The length of this delay is currently considered to be 500 micro-seconds  
 
 That's all there is on the Slave side.
 
@@ -26,6 +26,10 @@ First, the following modules had to be installed with ```pip```:
 Then, brute force and massive ignorance were used to produce some working code in [asyncosc.py](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/Old/OSC_SLIP_TESTS/PythonSlip/asyncosc.py) that was good enough for benchmarking.
 
 # Results
-Running the Slave on the Iteaduino Mega and the Master on either the PC or the RPI data transmission time was 4.1 milli-seconds/struct.
+Using a direct "Sense and Send" strategy, the average time between sensing is: 10328 µs
+
+Using a "Sense, Enqueue, then Dump" strategy, the average time between sensing is: 5864 µs 
+
+I need to get some SPI time data to compare.
 
 The current SPI implementation produces 1.9 milli-seconds/struct (that number needs to be validated).
