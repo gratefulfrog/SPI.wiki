@@ -13,7 +13,7 @@ The slave [MsgMgr class](https://github.com/gratefulfrog/SPI/blob/master/RPI/Pyt
 
 A very simple hand-shake is used to get the Slave to start when the Master is ready.
 
-A delay between sends is needed to allow the Master to keep up. The length of this delay is currently considered to be 500 micro-seconds  
+A delay between sends is needed to allow the Master to keep up. The length of this delay is currently considered to be 500 micro-seconds. The time to sense, convert the data to SLIP-OSC and send over serial is at least this long and is thus penalizing if it is applied at each sense action, rather than in a batch at queue dump.
 
 That's all there is on the Slave side.
 
