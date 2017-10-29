@@ -28,8 +28,4 @@ Then, brute force and massive ignorance were used to produce some working code i
 # Results
 Using a direct "Sense and Send" strategy, the average time between sensing is: 10328 µs
 
-Using a "Sense, Enqueue, then Dump" strategy, the average time between sensing is: 5864 µs 
-
-I need to get some SPI time data to compare.
-
-The current SPI implementation produces 1.9 milli-seconds/struct (that number needs to be validated).
+Using a "Sense, Enqueue, then Dump" strategy, the average time between sensing is: 5864 µs (which theoretically is the same as SPI timing)
