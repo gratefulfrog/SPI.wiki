@@ -19,13 +19,25 @@ That's all there is on the Slave side.
 
 ## Python3 Master
 Here I was exploring unknown ground.
-First, the following modules had to be installed with ```pip```:
-* sudo python3 -m pip install pyserial_asyncio
-* sudo python3 -m pip install python-osc
+
+Currently, only ```import serial````is needed.
 
 Then, brute force and massive ignorance were used to produce some working code in [asyncosc.py](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/Old/OSC_SLIP_TESTS/PythonSlip/asyncosc.py) that was good enough for benchmarking.
 
+First, the following modules were installed with ```pip```:
+* sudo python3 -m pip install pyserial_asyncio
+* sudo python3 -m pip install python-osc
+
+That allowed some quick experimentation.
+
+
+
 # Results
+
+Full functional code resides [here](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/serialApp).
+
+As of release v11, we have fully functional serial comms, with independent threads serving each port, and 4 writer threads writing data to csv files. 
+
 Using a direct "Sense and Send" strategy, the average time between sensing is: 10231 µs. This is the absolute maximum speed that the AEM board and USB dongle can produce. The time lost is in sending the serial bits. There are no calls to any 'delay' functions to slow it down. The Master can keep up with this speed.
 
-Using a "Sense, Enqueue, then Dump" strategy, the average time between sensing is: 5988 µs (which theoretically is the same as SPI timing). There is a 500 µs delay in during the repetitive serial sends to allow the Master to keep up, but this does not enter into the computation of the average, since the 'holes' between sensing sequence will be filtered out during data anaylis.
+Using a "Sense, Enqueue, then Dump" strategy, the average time between sensing is: 5988 µs (which theoretically is the same as SPI timing). There is a 500 µs delay in during the repetitive serial sends to allow the Master to keep up, but this does not enter into the computation of the average, since the 'holes' between sensing sequence will be filtered out during data analysis.
