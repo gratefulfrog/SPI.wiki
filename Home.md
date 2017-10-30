@@ -3,7 +3,9 @@ Release 11.x offers both OSC based and pure serial in addition to spi comms betw
 Release 10.x features are all maintained.
 
 ## Pure Serial 
-The most promising implementation is the pure serial version. 
+![Activity Diagram](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/serialApp/DOC/Activities.svg)
+
+The most promising implementation is the pure serial version. (Check code documentation [here](https://gratefulfrog.github.io/SPI/RPI/Python/serialApp/DOC/Dox/html/index.html))
 
 The pure serial Slave uses the well known _Sense, Enqueue, Dump_ strategy. During the dump phase, indicated by the AEM LEDs, the sensed value structs are streamed to the Master at 1M Baud, with a delay of 1 millisecond between individual sends. This would appear to be the best speed possible with the current hardware.
 
