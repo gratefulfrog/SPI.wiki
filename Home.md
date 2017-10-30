@@ -1,7 +1,22 @@
 # Release 11.x.y serial and spi
-Release 11.x offers both serial and spi comms between Master and Slave.  
-
+Release 11.x offers both OSC based and pure serial in addition to spi comms between Master and Slave.  
 Release 10.x features are all maintained.
+
+## Pure Serial 
+The most promising implementation is the pure serial version. 
+
+The pure serial Slave uses the well known _Sense, Enqueue, Dump_ strategy. During the dump phase, indicated by the AEM LEDs, the sensed value structs are streamed to the Master at 1M Baud, with a delay of 1 millisecond between individual sends. This would appear to be the best speed possible with the current hardware.
+
+The pure serial Master makes use of threads to maximize the speed at which it can handle incoming messages. When it is started, a Master thread starts. This is used to create Serial server threads and Writer Threads. For each serial port used, a ReaderThread is created. This thread will in turn create an instance of SerialServer to serve data streaming in on the port. A helper thread, called a ReadInputThread is created by the server. The server will read the incoming data in blocks of 100 structs and place the on a threadsafe queue from which the ReadInputThread will read. After some initial processing, the formatted data will be put on the queue which is read by the writers.  It is the writers that take the data, create csv files as needed, and write csv rows to those files. 
+
+This strategy adds no overhead to the data exchanged, and does not consume memory either.
+
+Initial experiments seem to indicate that it is approximately twice as fast at the SPI version. This could be explained by the SPI encoding system which halves the system throughput.
+
+## OSC Serial
+This is essentially the same as the pure serial except that the OSC messaging overhead is applied on both sides of the serial port, and SLIP encoding is used for the actual data exchange. 
+
+This has proven to be much slower than the pure serial version, but I have not explored why this is the case.  I did not implement the server helper thread on the OSC version so that it perhaps the bottleneck.
 
 # Release 10.x.y 
 At last we have come to a **Fully Functional Release** !
