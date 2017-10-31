@@ -1,3 +1,6 @@
+# Release 12.x.y with ADXL345 Integration
+The 3 axis accelerometer is integrated, despite it using SPI Data Mode 3 ...
+
 # Release 11.x.y serial and spi
 Release 11.x offers both OSC based and pure serial in addition to spi comms between Master and Slave.  
 Release 10.x features are all maintained.
