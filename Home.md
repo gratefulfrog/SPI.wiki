@@ -1,3 +1,10 @@
+# Release 13.x.y with KX122 Integration
+And with that, all the sensors on the board have been integrated and are operational!
+
+This addition made me reduce the size of the on-board queue from 750 to 700 data structures. 
+
+Only the pure serial implementation is maintained. Both the osc and the SPI versions have been abandoned (yes, all that work, months and months, for nothing... but _who's idea was it_ to use SPI for inter system communications?)
+
 # Release 12.x.y with ADXL345 Integration
 The 3 axis accelerometer is integrated, despite it using SPI Data Mode 3 ...
 
