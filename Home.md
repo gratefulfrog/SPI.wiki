@@ -4,15 +4,30 @@ And with that, all the sensors on the board have been integrated and are operati
 This addition made me reduce the size of the on-board queue from 750 to 700 data structures. 
 
 Only the pure serial implementation is maintained. Both the osc and the SPI versions have been abandoned (yes, all that work, months and months, for nothing... but _who's idea was it_ to use SPI for inter system communications?)
+## Execution
+1. Compile and upload [SerialSlave2560_ADXL345_KX122](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/serialApp/SerialSlave2560_ADXL345_KX122)
+1. be sure that mail.csv file is present in the serialApp directory
+1. from the serialApp directory, execute
+   ```$ ./run /dev/ttyUSB0 /dev/ttyUSB1 ...```
 
 ## Notes
 * Master tested with python 3.5.3
-* requires the following non-std ptyhon library modules
+* requires the following non-std python library modules
     * pyserial  (not serial!)
     * smtplib
     * getpass
 * Slave requires
     * [SparkFun ADXL345 Arduino library](https://cdn.sparkfun.com/assets/learn_tutorials/5/4/8/SparkFun_ADXL345_Arduino_Library.zip) #include <SparkFun_ADXL345.h>
+* mail.csv format:
+
+SenderGmail | , | ToList
+------------|---|-------
+theSenderEmail@gmail.com | , | someone@somewhere.com
+ <nothing here>          | , | someoneElse@somewhere.com
+ <nothing here>          | , | someoneElseElse@somewhere.com
+
+etc.
+
 
 # Release 12.x.y with ADXL345 Integration
 The 3 axis accelerometer is integrated, despite it using SPI Data Mode 3 ...
