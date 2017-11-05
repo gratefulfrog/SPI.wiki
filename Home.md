@@ -10,6 +10,16 @@ Only the pure serial implementation is maintained. Both the osc and the SPI vers
 1. from the serialApp directory, execute
    ```$ ./run /dev/ttyUSB0 /dev/ttyUSB1 ...```
 
+# Configuring the ADC and Accelerometer channels
+The file ```SerialSlave2560_ADXL345_KX122/config.h``` allows to select how many channels per adc or accelerometer are queried. By setting the values to N, only the first N channels will be queried.
+```
+#define BOARD_BOARD_1_ADC_0_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc zero   AD7689  */
+#define BOARD_BOARD_1_ADC_1_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc one    AD7689  */
+#define BOARD_BOARD_1_ADC_2_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc two    ADXL345 */
+#define BOARD_BOARD_1_ADC_3_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc three  KX122   */
+#define BOARD_BOARD_1_ADC_4_NB_CHANNELS  (3)    /*!< nb of adcs channels for board one adc four   KX122   */
+```
+
 ## Notes
 * Master tested with python 3.5.3
 * requires the following non-std python library modules
