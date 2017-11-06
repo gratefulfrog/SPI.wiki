@@ -11,7 +11,7 @@ Only the pure serial implementation is maintained. Both the osc and the SPI vers
    ```$ ./run /dev/ttyUSB0 /dev/ttyUSB1 ...```
 
 # Configuring the ADC and Accelerometer channels
-The file ```SerialSlave2560_ADXL345_KX122/config.h``` allows to select how many channels per adc or accelerometer are queried. By setting the values to N, only the first N channels will be queried.
+The file ```SerialSlave2560_ADXL345_KX122/config.h``` allows to select how many channels per adc or accelerometer are queried. By setting the values to N, only the first N channels will be queried. For the ADC, max value is 8, for the accelerometers the max value is 3.
 ```
 #define BOARD_BOARD_1_ADC_0_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc zero   AD7689  */
 #define BOARD_BOARD_1_ADC_1_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc one    AD7689  */
