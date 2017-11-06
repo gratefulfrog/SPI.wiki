@@ -3,7 +3,7 @@ This sequence diagram shows what happens when the Master queries the Slave for a
 
 In this example, the Master sends a 'Master Query Byte' which calls for 3 bytes in response. These bytes will be called 'Slave Response Byte 0, 1, 2'. The text below the sequence diagram explains the process.
 
-![SPI Query Response 3 Bytes](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/spiApp/Dox/UML/SPI_Query_Response_3_Bytes.svg)
+![SPI Query Response 3 Bytes](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/spiApp_no_accelerometers/Dox/UML/SPI_Query_Response_3_Bytes.svg)
 
 ## From the Master's point of view
 1. The Master sets the SS line LOW so that the Slave will begin listening for clock pulses,
