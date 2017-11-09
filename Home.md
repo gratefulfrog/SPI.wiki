@@ -13,11 +13,11 @@ Only the pure serial implementation is maintained. Both the osc and the SPI vers
 # Configuring the ADC and Accelerometer channels
 The file ```SerialSlave2560_ADXL345_KX122/config.h``` allows to select how many channels per adc or accelerometer are queried. By setting the values to N, only the first N channels will be queried. For the ADC, max value is 8, for the accelerometers the max value is 3.
 ```
-#define BOARD_BOARD_1_ADC_0_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc zero   AD7689  */
-#define BOARD_BOARD_1_ADC_1_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc one    AD7689  */
-#define BOARD_BOARD_1_ADC_2_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc two    ADXL345 */
-#define BOARD_BOARD_1_ADC_3_NB_CHANNELS  (0)    /*!< nb of adcs channels for board one adc three  KX122   */
-#define BOARD_BOARD_1_ADC_4_NB_CHANNELS  (3)    /*!< nb of adcs channels for board one adc four   KX122   */
+#define BOARD_BOARD_1_ADC_0_NB_CHANNELS  (8)    /*!< max = 8; nb of adcs channels for board one adc zero   AD7689  */
+#define BOARD_BOARD_1_ADC_1_NB_CHANNELS  (8)    /*!< max = 8; nb of adcs channels for board one adc one    AD7689  */
+#define BOARD_BOARD_1_ADC_2_NB_CHANNELS  (3)    /*!< max = 3; nb of adcs channels for board one adc two    ADXL345 */
+#define BOARD_BOARD_1_ADC_3_NB_CHANNELS  (3)    /*!< max = 3; nb of adcs channels for board one adc three  KX122   */
+#define BOARD_BOARD_1_ADC_4_NB_CHANNELS  (3)    /*!< max = 3; nb of adcs channels for board one adc four   KX122   */
 ```
 
 ## Notes
@@ -37,7 +37,9 @@ theSenderEmail@gmail.com | , | someone@somewhere.com
  <nothing here>          | , | someoneElseElse@somewhere.com
 
 etc.
-
+* Why not dump the entire queue to the serial port?
+    * because the serial port is a ring buffer of length 16 or 64 and since the reading end can only read so fast, no matter what strategy is used, the buffer will eventually overflow and data will be lost...
+    * this was extensively experimented in ```/Tests/serialAppDumpVersion```
 
 # Release 12.x.y with ADXL345 Integration
 The 3 axis accelerometer is integrated, despite it using SPI Data Mode 3 ...
