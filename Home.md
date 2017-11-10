@@ -1,3 +1,10 @@
+# High Speed transfer using the Arduino Zero
+Some testing has shown that the superior speed of the Arduino Zero allows us to use a "Sense and Send" strategy with not penalty compared to the "Sense, enqueue, dump" strategy which was necessary on the Atmel-2560 based boards.
+
+The test code, available [here](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/Tests/USB/serialApp), produced speeds of 2M samples in 12 minutes. This is 5 times faster than the 1h03 on the Atmel-2560 using queueing.
+
+Another advantage of the sense and send strategy is the constant time intervals between samples, thus enabling easy FFT analysis of the data!
+
 # Release 13.x.y with KX122 Integration
 And with that, all the sensors on the board have been integrated and are operational!
 
