@@ -31,8 +31,6 @@ The file ```SerialSlave2560_ADXL345_KX122/config.h``` allows to select how many 
 * Master tested with python 3.5.3
 * requires the following non-std python library modules
     * pyserial  (not serial!)
-    * smtplib
-    * getpass
 * Slave requires
     * [SparkFun ADXL345 Arduino library](https://cdn.sparkfun.com/assets/learn_tutorials/5/4/8/SparkFun_ADXL345_Arduino_Library.zip) #include <SparkFun_ADXL345.h>
 * mail.csv format:
