@@ -1,3 +1,7 @@
+# Release version 14.x.y SAMD, single SPI line
+A preliminary version has been deployed in the [Tests hierarchy](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/Tests/USB/serialAppSingleSPI). This will have to be validated when the SAMD version of the AEM boards are available.
+
+
 # High Speed transfer using the Arduino Zero
 Some testing has shown that the superior speed of the Arduino Zero allows us to use a "Sense and Send" strategy with not penalty compared to the "Sense, enqueue, dump" strategy which was necessary on the Atmel-2560 based boards.
 
