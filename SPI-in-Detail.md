@@ -1,7 +1,7 @@
 # Single Byte Query/Response
 This sequence diagram shows what happens when the Master queries the Slave for a single byte response.  For a view of a more complex, mutli-byte exchange see [this page](https://github.com/gratefulfrog/SPI/wiki/SPI-Multi-Byte-Exchange).
 
-![SPI Query Response 1 Byte](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/spiApp_no_accelerometers/Dox/UML/SPI_Query_Response_1_Byte.svg)
+![SPI Query Response 1 Byte](https://github.com/gratefulfrog/SPI/blob/master/RPI/Python/OLD/spiApp_no_accelerometers/Dox/UML/SPI_Query_Response_1_Byte.svg)
 
 ## From the Master's point of view
 1. The Master sets the SS line LOW so that the Slave will begin listening for clock pulses,
