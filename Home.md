@@ -1,5 +1,7 @@
 # Release version 14.x.y serial and SAMD with single SPI line
-A preliminary version has been deployed in the [serialAppSAMDS](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/serialAppSAMD). This will have to be validated when the SAMD version of the AEM boards are available.
+The I2c library has been changed to the official Arduino Wire library and tested successfully in  [SerialSlave2560_wire](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/serialApp/SerialSlave2560_wire). Updates resulting from these tests were back-ported to the SAMD version.
+
+A preliminary SAMD version has been deployed in the [serialAppSAMD](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/serialAppSAMD). This will have to be validated when the SAMD version of the AEM boards are available.
 
 Threading has been updated to use daemon threads and thus simplify exiting.
 
