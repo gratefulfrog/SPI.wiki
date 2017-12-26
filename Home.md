@@ -8,7 +8,7 @@ Threading has been updated to use daemon threads and thus simplify exiting.
 The AEMmailer has become a thread as well.
 
 # High Speed transfer using the Arduino Zero
-Some testing has shown that the superior speed of the Arduino Zero allows us to use a "Sense and Send" strategy with not penalty compared to the "Sense, enqueue, dump" strategy which was necessary on the Atmel-2560 based boards.
+Some testing has shown that the superior speed of the Arduino Zero allows us to use a "Sense and Send" strategy without penalty compared to the "Sense, enqueue, dump" strategy which was necessary on the Atmel-2560 based boards.
 
 The test code, available [here](https://github.com/gratefulfrog/SPI/tree/master/RPI/Python/Tests/USB/serialApp), produced speeds of 2M samples in 12 minutes. This is 5 times faster than the 1h03 on the Atmel-2560 using queueing.
 
